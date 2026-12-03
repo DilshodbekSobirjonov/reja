@@ -1,0 +1,466 @@
+/* =====================================
+   VARIABLES & BASE RESET
+===================================== */
+:root {
+  --primary: #ffb400;       /* Signature Yellow */
+  --bg-page: #f0f0f6;       /* Light Gray Page Background */
+  --bg-card: #ffffff;       /* White Card Background */
+  --text-dark: #2b2b2b;     /* Main Headings */
+  --text-muted: #767676;    /* Subtitles & Descriptions */
+  --green: #7eb942;         /* Available Status */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* =====================================
+   3-COLUMN MAIN LAYOUT
+===================================== */
+.page-wrapper {
+  display: flex;
+  max-width: 1440px;
+  margin: 0 auto;
+  gap: 28px;
+}
+
+/* =====================================
+   1. LEFT SIDEBAR
+===================================== */
+.left-sidebar {
+  width: 300px;
+  background: var(--bg-card);
+  padding: 35px 25px;
+  flex-shrink: 0;
+}
+
+.profile-box {
+  text-align: center;
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.profile-box h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.role {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 4px 0 16px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-links a {
+  width: 26px;
+  height: 26px;
+  background: var(--primary);
+  color: var(--text-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #f0f0f6;
+  margin: 22px 0;
+}
+
+/* Personal Info Badges */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  background: var(--primary);
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.available {
+  color: var(--green);
+  font-weight: 500;
+}
+
+/* Progress Bars (Languages & Skills) */
+.sidebar-section h4 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.skill-item {
+  margin-bottom: 12px;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  padding: 1px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+/* Extra Skills */
+.extra-skills {
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.extra-skills li {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.extra-skills i {
+  color: var(--primary);
+}
+
+/* =====================================
+   2. MAIN CENTER CONTENT
+===================================== */
+.main-content {
+  flex: 1;
+  padding-bottom: 50px;
+}
+
+/* Hero Banner */
+.hero-card {
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 50px 0;
+  margin-bottom: 60px;
+  gap: 20px;
+}
+
+.hero-text {
+  max-width: 480px;
+  padding-bottom: 40px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero-text p {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary);
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 28px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.hero-image img {
+  width: 290px;
+  display: block;
+}
+
+/* Shared Section Headings */
+.content-section {
+  margin-bottom: 60px;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 460px;
+  margin: 0 auto 40px;
+}
+
+.section-header h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* My Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  padding: 35px 25px;
+  text-align: center;
+}
+
+.service-icon {
+  font-size: 42px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.order-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* Price Plans Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.price-card {
+  background: var(--bg-card);
+  padding: 40px 28px;
+  text-align: center;
+  position: relative;
+}
+
+.price-card.popular {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+.popular-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.price-card h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.price span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.plan-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.plan-features {
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+}
+
+.plan-features li {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plan-features li.muted {
+  color: var(--text-muted);
+}
+
+.check {
+  color: var(--primary);
+}
+
+.cross {
+  color: var(--text-muted);
+}
+
+/* =====================================
+   3. RIGHT VERTICAL NAVBAR
+===================================== */
+.right-navbar {
+  width: 90px;
+  background: var(--bg-card);
+  padding: 35px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--text-dark);
+  cursor: pointer;
+  margin-bottom: 110px;
+}
+
+.nav-icons {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.nav-icons li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tooltip {
+  background: var(--text-dark);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 6px;
+}
+
+.nav-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-circle.active {
+  background: var(--primary);
+  color: var(--text-dark);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN (Tablets & Phones)
+===================================== */
+@media (max-width: 1100px) {
+  .page-wrapper {
+    flex-direction: column;
+  }
+
+  .left-sidebar,
+  .right-navbar {
+    width: 100%;
+  }
+
+  .right-navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 15px 25px;
+  }
+
+  .theme-btn {
+    margin-bottom: 0;
+  }
+
+  .nav-icons {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .tooltip {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px 0;
+  }
+
+  .services-grid,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}

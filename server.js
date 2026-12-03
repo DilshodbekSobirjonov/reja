@@ -11,14 +11,14 @@ const http = require('http')
 //session
 
 //3 views
-app.set("views", "views")
+app.set("views", "pages")
 app.set("view engine", "ejs")
 
 
 //4 routing
 
 app.get("/", function(req, res){
-    res.end('hello world')
+    res.render('index')
 })
 
 const server = http.createServer(app);
