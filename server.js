@@ -1,6 +1,10 @@
 const express = require('express')
 
 const app = express()
+const calculateWords = require('./train')
+
+calculateWords('e', 'salomee')
+
 
 //1
 app.use(express.static("public"));
