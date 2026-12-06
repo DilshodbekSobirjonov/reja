@@ -5,16 +5,18 @@ function calculateWords(a) {
     let wordToArrray = [...a]
 
     for(let i = 0; i < wordToArrray.length; i++) {
-       for(let j = 0; j < wordToArrray.length; j++) {
-        if(wordToArrray[i - 0] == j) {
+       for(let j = 0; j < 10; j++) {
+        let filter = wordToArrray[i]-0
+        if(filter == j) {
           count++
         }
+        console.log(j)
        }
     }
     console.log('count', count)
     
 }
-calculateWords('a1a2a3dsadsad21423')
+calculateWords('2')
 
 // let n = 2
 // let nn = '2'
