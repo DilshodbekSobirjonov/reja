@@ -1,0 +1,115 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #D5E8E6;
+}
+
+.section  {
+    width: 80vw;
+    min-height: 10vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+form,
+.plan-container {
+    width: 100%;
+    height: 70px;
+    display: flex;
+}
+
+form > input,
+form > button {
+    height: 100%;
+    font-size: 25px;
+    /* border: 2px solid black; */
+}
+
+form > input {
+    width: 90%;
+    background: #FFF3E3;
+    outline: none;
+    border: 1px solid black;
+}
+
+input:focus {
+    outline: none;
+    border: 2px solid #FF7171;
+}
+
+form > button {
+    width: 10%;
+    background: #9FA0FF;
+}
+
+.plan-container {
+    width: 100%;
+    height: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.plan {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFF3E3;
+    border-radius: 5px;
+    padding-right: 5px;
+    margin: 5px 0px;
+}
+
+.plan-text {
+    width: 80%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0px 10px;
+}
+
+.plan-text > input {
+    background: #FFF3E3;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    font-size: 20px;
+}
+
+.plan-text > input:not(:read-only) {
+  background: #ffffff;
+  border: 2px solid #FF7171;
+  outline: none;
+  cursor: text;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 8%;
+    height: 85%;
+    border-radius: 5px;
+    background: #9FA0FF;
+    cursor: pointer;
+    user-select: none;
+    font-size: 20px;
+}
+
+.button:active {
+    background: rgba(279, 210, 255, 1);
+}

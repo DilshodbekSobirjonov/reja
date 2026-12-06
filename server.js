@@ -1,32 +1,34 @@
-const express = require('express')
+const http = require('http');
+const port = 3000;
+const { MongoClient } = require("mongodb");
 
-const app = express()
-const calculateWords = require('./train')
+// Move this string to a .env file in production
+const connectionString = "mongodb+srv://dilshodbeksobirjonov2_db_user:nErhZtngVfLDI28m@elyyxs.zcwkz5n.mongodb.net/Reja";
 
-calculateWords('e', 'salomee')
-
-
-//1
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({extended: true}));
-const http = require('http')
-
-//session
-
-//3 views
-app.set("views", "pages")
-app.set("view engine", "ejs")
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 
-//4 routing
+const client = new MongoClient(connectionString);
 
-app.get("/", function(req, res){
-    res.render('index')
-})
+async function startServer() {
+  try {
+    await client.connect();
+    console.log("MongoDB connection succeed");
 
-const server = http.createServer(app);
-const port = 3000
-server.listen(port, function(){
-    console.log('server running on port', port)
-})
+    const app = require("./app");
+    const server = http.createServer(app);
+    const PORT = 3004;
+
+    server.listen(PORT, () => {
+      console.log(`The server is running successfully on port: ${PORT}, http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error("ERROR on connection MongoDB:", err);
+  }
+}
+
+startServer();
+
+// Export the client instance immediately so other files can import it cleanly
+module.exports = client;

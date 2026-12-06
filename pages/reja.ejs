@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style/reja.css">
+</head>
+
+<body>
+
+    <div class="section">
+        <form action="/add-plan" method="post" id="submitForm">
+            <input type="text" name="plan" id="submitInputs" placeholder="type new plan to save" autofocus>
+            <button class="addButton">ADD</button>
+        </form>
+        <div class="plan-container">
+            <% plan.forEach(item=> { %>
+
+                <div class="plan" data-id="<%= item._id %>">
+                    <div class="plan-text">
+                        <input type="text" class="editable-input" value=" <%= item.plan %> " readonly />
+                    </div>
+                    <div class="button edit">edit</div>
+                    <div class="button delete">delete</div>
+                </div>
+                <%})%>
+
+        </div>
+    </div>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<script src="/script/script.js"></script>
+</body>
+
+</html>
