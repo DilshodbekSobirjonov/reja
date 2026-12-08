@@ -13,7 +13,7 @@ function calculateWords(a) {
        }
     }
     console.log('count', count)
-    
+    return count
 }
 calculateWords('ad2a54y79wet0sfgb9')
 
