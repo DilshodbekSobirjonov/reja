@@ -10,13 +10,12 @@ function calculateWords(a) {
         if(filter == j) {
           count++
         }
-        console.log(j)
        }
     }
     console.log('count', count)
     
 }
-calculateWords('2')
+calculateWords('ad2a54y79wet0sfgb9')
 
 // let n = 2
 // let nn = '2'
