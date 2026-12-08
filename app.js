@@ -3,6 +3,7 @@ const mongodb = require('mongodb')
 const app = express()
 const client = require('./server')
 const db = client.db()
+const { ObjectId } = require("mongodb");
 
 //1
 app.use(express.static("public"));
@@ -11,6 +12,8 @@ app.use(express.urlencoded({extended: true}));
 const http = require('http')
 
 //session
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 //3 views
 app.set("views", "pages")
@@ -33,10 +36,10 @@ app.get("/", async function(req, res){
 app.post("/delete-item", async (req, res) => {
   try {
     const id = req.body.id;
-    await db.collection("plans").deleteOne({ _id: new ObjectId(id) });
+    await db.collection("plan").deleteOne({ _id: new ObjectId(id) });
     res.json({ state: "success" });
   } catch (err) {
-    res.status(500).json({ error: "Failed to delete item" });
+    console.log('something went wrong:', err)
   }
 });
 

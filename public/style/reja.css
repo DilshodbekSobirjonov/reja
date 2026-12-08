@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: 0.1;
 }
 
 body {
@@ -11,6 +12,8 @@ body {
     justify-content: center;
     align-items: center;
     background: #D5E8E6;
+    transition: 0;
+    overflow: hidden;
 }
 
 .section  {
@@ -53,12 +56,30 @@ form > button {
 }
 
 .plan-container {
-    width: 100%;
-    height: auto;
-    padding-top: 10px;
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
+  width: 100%;
+  height: 70vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.plan-container::-webkit-scrollbar {
+  width: 6px; /* Thin width */
+}
+
+.plan-container::-webkit-scrollbar-track {
+  background: transparent; /* Invisible track */
+}
+
+.plan-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2); /* Slightly transparent dark thumb */
+  border-radius: 10px;
+}
+
+.plan-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.4); /* Slightly darker on hover */
 }
 
 .plan {
@@ -67,6 +88,7 @@ form > button {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
     background: #FFF3E3;
     border-radius: 5px;
     padding-right: 5px;
@@ -82,7 +104,7 @@ form > button {
 }
 
 .plan-text > input {
-    background: #FFF3E3;
+    background: transparent;
     width: 100%;
     height: 100%;
     border: 0;
@@ -112,4 +134,69 @@ form > button {
 
 .button:active {
     background: rgba(279, 210, 255, 1);
+}
+
+.animate-plan {
+    animation: card .5s linear 1;
+}
+
+@keyframes card{
+    0%{
+        transform: translateY(-10px) scale(0.95);
+        opacity: .1;
+    }
+    100%{
+        transform: translateX(0) scale(1);
+        opacity: 1;
+    }
+}
+
+
+.delete-animation {
+    animation: shakeAndPopOut 1s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+}
+
+@keyframes shakeAndPopOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    max-height: 100px;
+  }
+  12% {
+    transform: translateX(-8px) rotate(-1deg) scale(1.02);
+  }
+  24% {
+    transform: translateX(8px) rotate(1deg) scale(1.04);
+  }
+  36% {
+    transform: translateX(-8px) rotate(-1deg) scale(1.06);
+  }
+  48% {
+    filter: blur(1px);
+    transform: translateX(8px) rotate(1deg) scale(1.08);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1.1);
+    max-height: 100px;
+  }
+  /* Instant pop big + fade out */
+  80% {
+    opacity: 0;
+    transform: scale(1.35);
+    max-height: 100px;
+  }
+  /* Collapse space smoothly so cards below slide up */
+  100% {
+    opacity: 0;
+    transform: scale(3);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-width: 0;
+    background: #FFAFA3;
+    filter: blur(10px);
+  }
 }
