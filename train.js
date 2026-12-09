@@ -1,29 +1,89 @@
+//task c
+
+class Shop {
+  constructor(a, b, c) {
+    ((this.non = a), (this.lagmon = b), (this.cola = a));
+  }
+
+  #getCurrentTime() {
+    let now = new Date();
+
+    let currentHour = now.getHours();
+    let currentMinute = now.getMinutes();
+    let curTime = [currentHour, currentMinute];
+    return curTime.join(":");
+  }
+
+  sotish(prName, amount) {
+    let time = this.#getCurrentTime();
+
+    if (prName == "non" && this.non >= amount) {
+      this.non -= amount;
+      console.log(`hozir ${time}, ${this.non} dona non qoldi`);
+    } else if (prName == "lagmon" && this.lagmon >= amount) {
+      this.lagmon -= amount;
+      console.log(`hozir ${time}, ${this.lagmon} dona lagmon qoldi`);
+    } else if (prName == "cola" && this.cola >= amount) {
+      this.cola -= amount;
+      console.log(`hozir ${time}, ${this.cola} dona cola qoldi`);
+    } else {
+      console.log("notogri malumot kiritdingiz");
+    }
+  }
+
+  qabulQil(prName, amount) {
+    let time = this.#getCurrentTime();
+
+    if (prName == "non" && amount > 0) {
+      this.non += amount;
+      console.log(`hozir ${time}, ${this.non} dona non bor`);
+    } else if (prName == "lagmon" && amount > 0) {
+      this.lagmon += amount;
+      console.log(`hozir ${time}, ${this.lagmon} dona lagmon bor`);
+    } else if (prName == "cola" && amount > 0) {
+      this.cola += amount;
+      console.log(`hozir ${time}, ${this.cola} dona cola bor`);
+    } else {
+      console.log("notogri malumot kiritdingiz");
+    }
+  }
+
+  qoldiq() {
+    let time = this.#getCurrentTime();
+    console.log(
+      `hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`,
+    );
+  }
+}
+
+const newShop = new Shop(5, 5, 5);
+newShop.sotish("non", 3);
+newShop.qabulQil('cola', 10)
+newShop.qoldiq()
+
 //task b
 
-function calculateWords(a) {
-    let count = 0
-    let wordToArrray = [...a]
+// function calculateWords(a) {
+//     let count = 0
+//     let wordToArrray = [...a]
 
-    for(let i = 0; i < wordToArrray.length; i++) {
-       for(let j = 0; j < 10; j++) {
-        let filter = wordToArrray[i]-0
-        if(filter == j) {
-          count++
-        }
-       }
-    }
-    console.log('count', count)
-    return count
-}
-calculateWords('ad2a54y79wet0sfgb9')
+//     for(let i = 0; i < wordToArrray.length; i++) {
+//        for(let j = 0; j < 10; j++) {
+//         let filter = wordToArrray[i]-0
+//         if(filter == j) {
+//           count++
+//         }
+//        }
+//     }
+//     console.log(count)
+
+// }
+// calculateWords('ad2a54y79wet0sfgb9')
 
 // let n = 2
 // let nn = '2'
 // let check = typeof n == typeof nn
 // console.log(check)
-
-
-
 
 // task a
 
@@ -41,8 +101,6 @@ calculateWords('ad2a54y79wet0sfgb9')
 // }
 
 // calculateWords('e', 'salomee')
-
-
 
 //callback functionlar
 
@@ -79,8 +137,6 @@ calculateWords('ad2a54y79wet0sfgb9')
 // });
 // console.log("passed here 1");
 
-
-
 //async function
 
 // async function maslahatBering(a) {
@@ -110,7 +166,6 @@ calculateWords('ad2a54y79wet0sfgb9')
 //     console.log("ERROR:", err);
 //   });
 // console.log("passed here 1");
-
 
 // async function run() {
 //   let javob = await maslahatBering(10);
