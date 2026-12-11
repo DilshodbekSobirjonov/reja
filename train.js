@@ -1,65 +1,95 @@
-//task c
+// task d
 
-class Shop {
-  constructor(a, b, c) {
-    ((this.non = a), (this.lagmon = b), (this.cola = a));
+function checkContent(a, b) {
+  const first = [...a];
+  const second = [...b];
+  if (first.length !== second.length) {
+    return false;
   }
 
-  #getCurrentTime() {
-    let now = new Date();
+  for (let i = 0; i < first.length; i++) {
+    let found = false;
+    let compare = first[i];
 
-    let currentHour = now.getHours();
-    let currentMinute = now.getMinutes();
-    let curTime = [currentHour, currentMinute];
-    return curTime.join(":");
-  }
+    for (let j = 0; j < second.length; j++) {
+      if (compare === second[j]) {
+        found = true;
+      }
+    }
 
-  sotish(prName, amount) {
-    let time = this.#getCurrentTime();
-
-    if (prName == "non" && this.non >= amount) {
-      this.non -= amount;
-      console.log(`hozir ${time}, ${this.non} dona non qoldi`);
-    } else if (prName == "lagmon" && this.lagmon >= amount) {
-      this.lagmon -= amount;
-      console.log(`hozir ${time}, ${this.lagmon} dona lagmon qoldi`);
-    } else if (prName == "cola" && this.cola >= amount) {
-      this.cola -= amount;
-      console.log(`hozir ${time}, ${this.cola} dona cola qoldi`);
-    } else {
-      console.log("notogri malumot kiritdingiz");
+    if (!found) {
+      return false;
     }
   }
 
-  qabulQil(prName, amount) {
-    let time = this.#getCurrentTime();
-
-    if (prName == "non" && amount > 0) {
-      this.non += amount;
-      console.log(`hozir ${time}, ${this.non} dona non bor`);
-    } else if (prName == "lagmon" && amount > 0) {
-      this.lagmon += amount;
-      console.log(`hozir ${time}, ${this.lagmon} dona lagmon bor`);
-    } else if (prName == "cola" && amount > 0) {
-      this.cola += amount;
-      console.log(`hozir ${time}, ${this.cola} dona cola bor`);
-    } else {
-      console.log("notogri malumot kiritdingiz");
-    }
-  }
-
-  qoldiq() {
-    let time = this.#getCurrentTime();
-    console.log(
-      `hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`,
-    );
-  }
+  return true;
 }
 
-const newShop = new Shop(5, 5, 5);
-newShop.sotish("non", 3);
-newShop.qabulQil('cola', 10)
-newShop.qoldiq()
+const check = checkContent("mitgroup", "mitgroup");
+console.log(check);
+
+//task c
+
+// class Shop {
+//   constructor(a, b, c) {
+//     ((this.non = a), (this.lagmon = b), (this.cola = a));
+//   }
+
+//   #getCurrentTime() {
+//     let now = new Date();
+
+//     let currentHour = now.getHours();
+//     let currentMinute = now.getMinutes();
+//     let curTime = [currentHour, currentMinute];
+//     return curTime.join(":");
+//   }
+
+//   sotish(prName, amount) {
+//     let time = this.#getCurrentTime();
+
+//     if (prName == "non" && this.non >= amount) {
+//       this.non -= amount;
+//       console.log(`hozir ${time}, ${this.non} dona non qoldi`);
+//     } else if (prName == "lagmon" && this.lagmon >= amount) {
+//       this.lagmon -= amount;
+//       console.log(`hozir ${time}, ${this.lagmon} dona lagmon qoldi`);
+//     } else if (prName == "cola" && this.cola >= amount) {
+//       this.cola -= amount;
+//       console.log(`hozir ${time}, ${this.cola} dona cola qoldi`);
+//     } else {
+//       console.log("notogri malumot kiritdingiz");
+//     }
+//   }
+
+//   qabulQil(prName, amount) {
+//     let time = this.#getCurrentTime();
+
+//     if (prName == "non" && amount > 0) {
+//       this.non += amount;
+//       console.log(`hozir ${time}, ${this.non} dona non bor`);
+//     } else if (prName == "lagmon" && amount > 0) {
+//       this.lagmon += amount;
+//       console.log(`hozir ${time}, ${this.lagmon} dona lagmon bor`);
+//     } else if (prName == "cola" && amount > 0) {
+//       this.cola += amount;
+//       console.log(`hozir ${time}, ${this.cola} dona cola bor`);
+//     } else {
+//       console.log("notogri malumot kiritdingiz");
+//     }
+//   }
+
+//   qoldiq() {
+//     let time = this.#getCurrentTime();
+//     console.log(
+//       `hozir ${time}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`,
+//     );
+//   }
+// }
+
+// const newShop = new Shop(5, 5, 5);
+// newShop.sotish("non", 3);
+// newShop.qabulQil('cola', 10)
+// newShop.qoldiq()
 
 //task b
 

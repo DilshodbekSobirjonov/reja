@@ -8,14 +8,17 @@ submitForm.addEventListener("submit", (e) => {
   planContainer.classList.remove("animate-plan");
   function itemTempelate(item) {
     return `
-             
-             <div class="plan animate-plan" data-id="${item._id}">
-                    <div class="plan-text">
-                        <input type="text" class="editable-input" value=" ${item.plan} " readonly />
-                    </div>
-                    <div class="button edit">edit</div>
-                    <div class="button delete" data-id="${item._id}">delete</div>
-                </div>
+
+                <tr class="plan" data-id="${item._id}">s
+                    <td class="plan-text">
+                        <input type="text" class="editable-input" value="${item.plan}" readonly />
+                    </td>
+                    <td><div class="button edit">edit</div></td>
+                    <td>
+                        <div class="button delete" data-id="${item._id}" >delete</div>
+                        <div class="button confirm" data-id="${item._id}" style="display: none;">confirm</div>
+                    </td>
+                </tr>
         `;
   }
 
@@ -32,22 +35,9 @@ submitForm.addEventListener("submit", (e) => {
     });
 });
 
-document.addEventListener("click", (e) => {
-  const deleteBtn = e.target.closest(".delete");
-  if (!deleteBtn) return;
 
-  const planItem = deleteBtn.closest(".plan");
-  const id = planItem.dataset.id;
-  planItem.classList.add("delete-animation");
+console.log("MY JS FILE IS LOADED");
 
-  axios
-    .post("/delete-item", { id })
-    .then(() => {
-      setTimeout(() => {
-        planItem.remove()
-      }, 1000);
-    })
-    .catch((err, res) => {
-      console.error("Delete failed:", err);
-    });
+document.addEventListener("click", () => {
+  console.log("DOCUMENT CLICK DETECTED");
 });
